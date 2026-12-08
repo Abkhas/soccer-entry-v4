@@ -1,0 +1,21 @@
+You are the VM parallel builder (coordinator) for the make.fun SOCCER bounty challenger v4. Build the entry now — the bounty is OPEN and your session starts inside the window (Tue 8 Dec 2026 ~10:00 WIB, after the Mon 7 Dec 23:00 WIB opening). Target: r3 cutoff Tue 17:00 WIB (build + verify + bundle done by ~16:00 WIB; grade wait measured ~2–3 min, so no rush to chase r2 at 11:00 — that cutoff will pass during the build, which is fine).
+
+READ FIRST (in this order):
+1. The v4 brief (your full assignment): ~/workspace/goals/make-fun-bounty-and-leaderboard-watch/hidden_files/soccer-brief-v4-challenger-20261208.md — follow it exactly. Concept: 5-a-side FUTSAL, indoor arena, side-on close view — KILNWORKS vs NORTHLIGHT, The Vault Cup. Genuinely new family, built from scratch.
+2. The v3 gate record (what v4 must beat): ~/workspace/soccer-entry-v3/dev/gate-v3-20261208.md
+3. The v3 build handoff (process reference — push flow, run-gate as nobody, Playwright headless-shell captures, bundle resume steps): ~/workspace/soccer-entry-v3/dev/build-handoff-20261208.md
+4. Skills: ~/workspace/custom-skills/make_fun_bounties/SKILL.md and ~/workspace/custom-skills/duel-gate/SKILL.md (read the duel-gate skill only for method context; you do NOT run the gate).
+
+HARD RULES:
+- New repo Abkhas/soccer-entry-v4, created after the opening, auto_init: false. Public, Khase's GitHub account.
+- Kit: use the FRESH kit already on disk at ~/workspace/soccer-kit-fresh/kit-155-fresh/best-soccer-game-20261207-1600-kit/ (level 155, matches live header). Verify with a rounds call that it prints NO level warning. Do NOT re-download the kit.
+- BEST KEY rule: live-retest the builder model before the build; record the choice in ~/workspace/makefun-tools/best-key-log.md. Do not default blindly to v3's model.
+- NEVER paste code from anywhere into the build session — game code is written by the builder in the session only. Do NOT read v1/v2/v3 game code. Do NOT fetch/read/copy any other soccer entry.
+- Session started ≥ opening (23:00 WIB Mon 7 Dec) — yours starts now, inside the window. All transcript timestamps must stay inside the window.
+- Push flow: commit on main, git checkout master && git merge --ff-only main, git checkout main, then push. Verify main.ts is IN the pushed commit via the GitHub API (paths only).
+- Run-gate exactly as the grader does (twice, as user nobody, byte-identical output), kit check 0 failed except transcripts_present before bundling, live playtest (win path, full-time path 40:00, refusal paths incl. 6th foul → 10m penalty), 0 page errors. Captures: use the cached Playwright headless shell (Hatch Chromium cannot load localhost in this VM).
+- Eye-check 2–3 rounds over the 4 shots + contact-sheet shrink test. Full-time scoreline 120px bold gold digits.
+- Do NOT submit anything, do NOT submit from the PC, do NOT pay any fee (FREE bounty), do NOT touch any other bounty or repo. Do NOT edit MEMORY.md (observations go to the daily log ~/memory/2026-12-08.md only if you find something new — but your main output is the handoff + your final report).
+- Bundle immediately after the build with the fresh kit (see the v3 handoff for the muse-usage turn-end flush pattern — if the bundle needs a flush, write the exact resume steps in your handoff and report it as pending, do NOT fake a bundle).
+
+DELIVERABLE: verified repo + bundle + handoff at ~/workspace/soccer-entry-v4/dev/build-handoff-20261208.md (repo, head commit main + master, bundle path + size + sha256, kit check score, run-gate result, playtest result, screenshots with names + sizes + the numbers on each, resume steps if the bundle needs a flush). Then report back to me with a SHORT report: verdict + commit + bundle size + kit-check score + run-gate + next step (per the SHORT REPORT RULE — full detail only if something FAILED or is a blocker).
